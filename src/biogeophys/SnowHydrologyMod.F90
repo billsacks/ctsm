@@ -1069,15 +1069,15 @@ contains
        
        call UpdateState_TopLayerFluxes(bounds, num_snowc, filter_snowc, &
             ! Inputs
-            name            = water_inst%GetBulkOrTracerName(i), &
-            dtime           = dtime, &
-            snl             = col%snl(begc:endc), &
-            frac_sno_fluxes = b_waterdiagnostic_inst%frac_sno_fluxes_col(begc:endc), &
-            qflx_soliddew_to_top_layer    = w%waterflux_inst%qflx_soliddew_to_top_layer_col(begc:endc), &
-            qflx_solidevap_from_top_layer = w%waterflux_inst%qflx_solidevap_from_top_layer_col(begc:endc), &
+            name           = water_inst%GetBulkOrTracerName(i), &
+            dtime          = dtime, &
+            snl            = col%snl(begc:endc), &
+            frac_sno_fluxes= b_waterdiagnostic_inst%frac_sno_fluxes_col(begc:endc), &
+            qflx_soliddew_to_top_layer    = w%waterflux_inst%qflx_soliddew_to_snow_col(begc:endc), &
+            qflx_solidevap_from_top_layer = w%waterflux_inst%qflx_solidevap_from_snow_col(begc:endc), &
             qflx_liq_grnd                 = w%waterflux_inst%qflx_liq_grnd_col(begc:endc), &
-            qflx_liqdew_to_top_layer      = w%waterflux_inst%qflx_liqdew_to_top_layer_col(begc:endc), &
-            qflx_liqevap_from_top_layer   = w%waterflux_inst%qflx_liqevap_from_top_layer_col(begc:endc), &
+            qflx_liqdew_to_top_layer      = w%waterflux_inst%qflx_liqdew_to_snow_col(begc:endc), &
+            qflx_liqevap_from_top_layer   = w%waterflux_inst%qflx_liqevap_from_snow_col(begc:endc), &
             ! Outputs
             h2osoi_ice     = w%waterstate_inst%h2osoi_ice_col(begc:endc,:), &
             h2osoi_liq     = w%waterstate_inst%h2osoi_liq_col(begc:endc,:))
@@ -1142,10 +1142,10 @@ contains
     call BulkDiag_SnowWaterAccumulatedSnow(bounds, &
          num_snowc, filter_snowc, num_nosnowc, filter_nosnowc, &
          ! Inputs
-         dtime           = dtime, &
-         frac_sno_fluxes = b_waterdiagnostic_inst%frac_sno_fluxes_col(begc:endc), &
-         qflx_soliddew_to_top_layer = b_waterflux_inst%qflx_soliddew_to_top_layer_col(begc:endc), &
-         qflx_liqdew_to_top_layer   = b_waterflux_inst%qflx_liqdew_to_top_layer_col(begc:endc), &
+         dtime            = dtime, &
+         frac_sno_fluxes            = b_waterdiagnostic_inst%frac_sno_fluxes_col(begc:endc), &
+         qflx_soliddew_to_top_layer = b_waterflux_inst%qflx_soliddew_to_snow_col(begc:endc), &
+         qflx_liqdew_to_top_layer   = b_waterflux_inst%qflx_liqdew_to_snow_col(begc:endc), &
          qflx_liq_grnd              = b_waterflux_inst%qflx_liq_grnd_col(begc:endc), &
          h2osno_no_layers           = b_waterstate_inst%h2osno_no_layers_col(begc:endc), &
          ! Outputs
@@ -1224,7 +1224,6 @@ contains
 
     do fc = 1,num_snowc
        c = filter_snowc(fc)
-
        lev_top(c) = snl(c)+1
        h2osoi_ice_top_orig(c) = h2osoi_ice(c,lev_top(c))
        h2osoi_liq_top_orig(c) = h2osoi_liq(c,lev_top(c))
